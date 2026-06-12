@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard für SYNAXON MailStore: Kunden-Instanzen, Benutzer-Lizenzen und Speicherbelegung auf einen Blick.">
+  <title>SYNAXON MailStore Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>📬 MailStore Dashboard</h1>
+    <div class="header-actions">
+      <input type="search" id="search" placeholder="Kunde suchen …" autocomplete="off">
+      <button id="reload" title="Daten neu laden">⟳ Aktualisieren</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards" id="cards">
+      <div class="card"><span class="card-value" id="card-customers">–</span><span class="card-label">Kunden / Instanzen</span></div>
+      <div class="card"><span class="card-value" id="card-users">–</span><span class="card-label">Benutzer (Lizenzen)</span></div>
+      <div class="card"><span class="card-value" id="card-size">–</span><span class="card-label">Belegter Speicher</span></div>
+      <div class="card"><span class="card-value" id="card-running">–</span><span class="card-label">Instanzen „running“</span></div>
+    </section>
+
+    <div id="message" class="message" hidden></div>
+
+    <section class="table-wrap">
+      <table id="table" hidden>
+        <thead>
+          <tr>
+            <th data-sort="name">Kunde</th>
+            <th data-sort="instanceId">Instanz</th>
+            <th data-sort="status">Status</th>
+            <th data-sort="userCount" class="num">Benutzer</th>
+            <th data-sort="archiveCountTotal" class="num">Archive gesamt</th>
+            <th data-sort="sizeBytes" class="num">Speicher</th>
+            <th class="action">Abrechnung</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>Daten live aus der SYNAXON Marketplace API · Stand: <span id="timestamp">–</span></footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

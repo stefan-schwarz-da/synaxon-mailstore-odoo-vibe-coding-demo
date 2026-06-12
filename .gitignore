@@ -1,0 +1,8 @@
+# Zugangsdaten – niemals committen
+.env
+.env.*
+!.env.example
+
+# System
+.DS_Store
+node_modules/
